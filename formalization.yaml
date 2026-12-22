@@ -1,0 +1,239 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lean 4.36.0 Verified Exact Rational-SOS Stability Certificates (RoA & Critical Clearing Time) for Grid-Forming Inverter Power Grids"
+  description: >-
+    Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization by Anders
+    Houlberg providing machine-checked exact rational Sum-of-Squares (Putinar
+    SOS) transient stability certificates directly on exact transcendental
+    Real.sin/Real.cos nonlinear ODE benchmarks of Grid-Forming (GFM) inverter
+    power grids (illustrative exact-rational Bornholm/North Sea-class per-unit
+    parameters; lossless networks; no post-fault line trip). Building on the
+    exact algebraic circle recasting (u, v) = (sin theta, 1 - cos theta) with
+    u^2 + v^2 = 2v of Anghel, Milano, and Papachristodoulou (IEEE TCAS-I 2013)
+    and introducing exact half-angle lifting for globally Lipschitz 3-mode
+    circular current saturation, the repository proves three purely physical
+    theorems in Challenge.lean / Solution.lean with zero certificate artifacts
+    in the statements: (1) Single-GFM-to-Infinite-Bus (SMIB) VSM swing system
+    (M = 2/125, D = 9/50, P_max = 4/3, P_m = 4/5) with >3x physical-window
+    (|omega| <= 5*pi rad/s) and >4x full-strip Lebesgue RoA expansion over the
+    Classical Energy Function (CEF) and certified 430 ms bolted 3-phase
+    Critical Clearing Time (vs CEF failure at 375 ms); (2) SMIB 3-mode
+    circular current-saturated GFM inverter (M = 2/125, D = 9/50, X = 3/4,
+    I_max = 6/5, P_m = 448/625) with >5x physical-window Lebesgue RoA
+    expansion over the Saturated CEF and certified 328 ms CCT (vs Saturated
+    CEF failure at 235 ms, +39.6% verified gain); (3) irreducible 3D coupled
+    2-bus unequal-damping 100% GFM network (Bus 1 exporting +4/5 with
+    D_1/M_1 = 15; Bus 2 receiving -4/5 with D_2/M_2 = 5; no current limiting
+    or CCT) with >4x 3D Lebesgue volume expansion over the Classical Network
+    Energy Function (NEF). Certified exponential convergence rates alpha > 0
+    are qualitative (10^-9 to 10^-7 s^-1) rather than practical settling-time
+    bounds. All 20 rational SOS Gram blocks (136 rows total, max dimension
+    16x16) are certified positive semidefinite in pure exact natural-number
+    arithmetic via a scaled Cholesky approximation (S = 2^30, S^2 = 2^60,
+    DEN = 1) with an exact integer diagonal-dominance check on the symmetric
+    residual (E = 2^60 W - R R^T) in GFMGrid/CholeskyNat.lean; exact
+    circle-lifted polynomial identities, global Picard-Lindelof ODE solution
+    existence proofs, rigorous Taylor-with-remainder centered-form CCT
+    enclosures, and disjoint Lebesgue-volume strip packings are verified
+    inside the Lean 4.36.0 kernel with zero sorry in Solution, zero
+    native_decide, zero floating-point arithmetic, and standard axioms only.
+  authors:
+    - "Anders Houlberg"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "Anders Houlberg"
+
+classification:
+  arxiv:
+    - "eess.SY"
+    - "math.OC"
+    - "math.DS"
+  msc2020:
+    - "93D05"
+    - "93D30"
+    - "90C22"
+    - "34D20"
+
+sources:
+  - title: "Exact Rational Sum-of-Squares Transient Stability Certificates for Grid-Forming Inverter Power Grids Verified in Lean 4"
+    authors:
+      - "Anders Houlberg"
+    id: "dk6-energinet-gfm-sos-v1"
+    type: "other"
+    location: "https://github.com/joangorting/ainders-gfm-inverter-stability-lean4"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      Author's companion v1.0.0 technical paper (dk6_energinet_gfm_sos.pdf)
+      and exact rational Clarabel Putinar-SOS certificates for the three
+      illustrative exact-rational GFM power-grid benchmarks, distributed
+      alongside this repository in the v1.0.0 release archive.
+  - title: "Algorithmic Construction of Lyapunov Functions for Power System Stability Analysis"
+    authors:
+      - "Marian Anghel"
+      - "Federico Milano"
+      - "Antonis Papachristodoulou"
+    id: "10.1109/TCSI.2013.2246233"
+    type: "paper"
+    location: "https://doi.org/10.1109/TCSI.2013.2246233"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      IEEE Trans. Circuits Syst. I 60(9), 2013, 2533-2546; foundational
+      floating-point SOS Lyapunov method for power-system transient stability
+      introducing exact trigonometric recasting (sin, 1 - cos) with the unit
+      circle equality constraint.
+  - title: "Physics-Informed Neural Networks for Power Systems"
+    authors:
+      - "George S. Misyris"
+      - "Andreas Venzke"
+      - "Spyros Chatzivasileiadis"
+    id: "arXiv:1911.03737"
+    type: "paper"
+    location: "https://arxiv.org/abs/1911.03737"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      DTU Wind and Energy Systems line of work on physics-informed neural
+      networks for power-system dynamic simulation and transient stability
+      screening.
+
+related_formalizations: []
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Antigravity CLI"
+      models:
+        - "antigravity-cli-default-model (exact internal model ID not exposed by runtime)"
+        - "claude-opus-5-6"
+      tool_setup: >-
+        Proof production: human-directed Lean 4.36.0 proof engineering,
+        Clarabel SDP/SOS synthesis, and exact-rational certificate rounding via
+        Antigravity CLI, consulting claude-opus-5-6 (via Claude Code CLI) for
+        power-systems Lyapunov architecture and formalization design.
+    - method: "agent"
+      framework: "Claude Code CLI"
+      models:
+        - "claude-opus-5-6"
+      tool_setup: >-
+        Pre-submission adversarial review: zero-prior-context blind hostile
+        audits by claude-opus-5-6 (Claude Code CLI) across staged release
+        candidates, concluding with a final sign-off audit (0 blockers,
+        0 major findings) on the frozen Lean source files. Note that
+        claude-opus-5-6 was also consulted during design.
+    - method: "agent"
+      framework: "Codex CLI"
+      models:
+        - "gpt-6.3-astra"
+      tool_setup: >-
+        External cross-family pre-submission adversarial review: independent
+        zero-prior-context blind hostile audit by gpt-6.3-astra (reasoning
+        effort xhigh, Codex CLI) on the exact same frozen Lean source files
+        (0 blockers, 0 major findings).
+  notes: >-
+    Directed, supervised, and maintained by Anders Houlberg (ORCID
+    0009-0001-5943-3957, anders@ainders.dk, Ainders Math Lab, Copenhagen),
+    who oversaw problem selection, workflow supervision, theorem statements,
+    provenance documentation, and publication approval (this author oversight
+    is not an independent mathematical peer review). All 15 GFMGrid.* modules
+    plus Solution.lean are machine-checked by Lean 4.36.0 with zero sorry in
+    Solution, zero native_decide/ofReduceBool/unsafe/partial/extern, zero
+    floating-point arithmetic, and standard axioms only [propext,
+    Classical.choice, Quot.sound].
+
+status:
+  scope: >-
+    Proves GFMGrid.single_gfm_roa_and_cct, GFMGrid.hybrid_sat_gfm_roa_and_cct,
+    and GFMGrid.twobus_3d_gfm_roa_expansion in Lean 4.36.0 with Mathlib
+    v4.36.0 directly on the exact transcendental Real.sin/Real.cos ODEs for
+    three illustrative exact-rational lossless GFM power-grid benchmarks (no
+    post-fault line trip; qualitative exponential decay rates alpha > 0). The
+    only sorry stubs are the three challenge declarations in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "GFMGrid.single_gfm_roa_and_cct"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "GFMGrid.hybrid_sat_gfm_roa_and_cct"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "GFMGrid.twobus_3d_gfm_roa_expansion"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All physical ODE definitions, equilibrium angles, fault ODEs, and
+    Classical/Network Energy Function stability wells in GFMGrid/Defs.lean
+    match Challenge.lean verbatim (verified by 16 rfl equalities and 4 exact
+    iff structure equivalences in the companion Fidelity.lean check, and
+    mechanically checked by lake comparator across isolated Challenge.lean and
+    Solution.lean builds). All parameters are illustrative exact-rational
+    per-unit values for lossless networks without post-fault line tripping;
+    Pillar 3 has no infinite bus, no current limiting, and no CCT claim;
+    larger Lebesgue volume does not imply set-theoretic containment of the
+    closed CEF/NEF well; and the certified decay rates alpha > 0 are
+    qualitative asymptotic rates rather than practical settling-time bounds.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Code CLI (claude-opus-5-6; zero-prior-context pre-submission blind audit; not external human peer review)"
+    - "OpenAI Codex (gpt-6.3-astra, xhigh; external cross-family zero-prior-context pre-submission blind audit; not external human peer review)"
+  notes: >-
+    No independent external human peer review of the mathematics was completed
+    prior to submission. Anders Houlberg directed the project, supervised the
+    workflow, inspected theorem statements, provenance metadata, and release
+    artifacts, and approved publication. Pre-submission verification consisted
+    of: (1) the author's local clean-build Lean 4.36.0 multi-kernel suite
+    (fresh lake --wfail build of all 16 Solution modules [Solution.lean + 15 GFMGrid/*.lean], #print axioms, leanchecker
+    --fresh on Solution, single 36-target Solution leanexport of the three
+    flagship theorem closures [43,664 declarations] replayed by nanoda_bin and
+    con-ron --verified, local unsandboxed comparator diagnostic, Fidelity.lean,
+    and 9/9 positive/negative controls); and (2) independent zero-prior-context
+    blind automated sign-off audits by claude-opus-5-6 and external cross-family
+    gpt-6.3-astra (xhigh) on the exact same frozen Lean snapshot (both 0
+    blockers, 0 major findings). All 18/18 Lean source files (Challenge.lean, Solution.lean, GFMGrid.lean, and all 15 GFMGrid/*.lean modules) in this v1.0.0
+    release are 100% SHA-256 byte-identical to audited RC1. Palomar's own
+    Linux x86_64 bwrap mechanical verification and automated editorial review
+    take place before the registration decision and are separate from
+    pre-submission review.
+
+alignment:
+  namespace: "GFMGrid"
+  statements:
+    - source: "Pillar 1 (SMIB VSM): certified RoA expansion (>3x physical window, >4x full strip) and 430 ms bolted 3-phase CCT vs CEF failure at 375 ms"
+      lean: "GFMGrid.single_gfm_roa_and_cct"
+      module: "Solution"
+      status: "proved"
+    - source: "Pillar 2 (SMIB 3-mode circular current-saturated GFM): certified RoA expansion (>5x physical window) and 328 ms CCT vs Saturated CEF failure at 235 ms"
+      lean: "GFMGrid.hybrid_sat_gfm_roa_and_cct"
+      module: "Solution"
+      status: "proved"
+    - source: "Pillar 3 (2-bus unequal-damping 100% GFM network): certified >4x 3D Lebesgue RoA volume expansion over Classical NEF"
+      lean: "GFMGrid.twobus_3d_gfm_roa_expansion"
+      module: "Solution"
+      status: "proved"

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GFMGrid.single_gfm_roa_and_cct",
+    "GFMGrid.hybrid_sat_gfm_roa_and_cct",
+    "GFMGrid.twobus_3d_gfm_roa_expansion"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

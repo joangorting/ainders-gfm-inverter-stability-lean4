@@ -1,0 +1,28 @@
+name = "gfm_grid_sos"
+version = "0.1.0"
+description = "Lean 4.36.0 verified exact rational-SOS stability certificates (RoA & CCT) for 100% Grid-Forming Inverter Power Grids"
+license = "CC-BY-NC-SA-4.0"
+keywords = ["math", "control", "power-systems", "lyapunov", "sum-of-squares", "grid-forming-inverter"]
+defaultTargets = ["GFMGrid", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "GFMGrid"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
