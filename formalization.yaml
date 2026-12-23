@@ -216,8 +216,8 @@ review:
     and 9/9 positive/negative controls); and (2) independent zero-prior-context
     blind automated sign-off audits by claude-opus-5-6 and external cross-family
     gpt-6.3-astra (xhigh) on the exact same frozen Lean snapshot (both 0
-    blockers, 0 major findings). All 18/18 Lean source files (Challenge.lean, Solution.lean, GFMGrid.lean, and all 15 GFMGrid/*.lean modules) in this v1.0.0
-    release are 100% SHA-256 byte-identical to audited RC1. Palomar's own
+    blockers, 0 major findings). All 18/18 Lean source files (Challenge.lean, Solution.lean, GFMGrid.lean, and all 15 GFMGrid/*.lean modules) in this v1.0.1
+    release are 100% SHA-256 byte-identical to audited RC1 and v1.0.0. Palomar's own
     Linux x86_64 bwrap mechanical verification and automated editorial review
     take place before the registration decision and are separate from
     pre-submission review.

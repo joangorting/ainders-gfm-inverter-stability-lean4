@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this Lean 4 formalization or exact rational SOS certificates, please cite it as below."
 title: "Exact Rational Sum-of-Squares Transient Stability Certificates for Grid-Forming Inverter Power Grids Verified in Lean 4"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-22"
 license: "CC-BY-NC-SA-4.0"
 authors:
